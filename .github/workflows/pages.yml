@@ -1,4 +1,5 @@
 name: Deploy IRON MODE to GitHub Pages
+# Fresh-run deployment: avoid reusing artifacts from an earlier rerun.
 on:
   push:
     branches: [main]
