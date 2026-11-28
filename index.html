@@ -124,7 +124,7 @@ function planExercises(){let ids=[...plans[planIndex].ids],dur=+$("durationSelec
 function renderPlan(){let p=plans[planIndex],xs=planExercises();$("planTitle").textContent=p.name;$("planSub").textContent=p.sub;$("planCount").textContent=xs.length+" ÜBUNGEN";$("planExercises").innerHTML=xs.map((x,i)=>'<div class="exercise-row"><div class="ex-thumb">'+x.icon+'</div><div><strong>'+x.name+'</strong><small>'+x.muscle+' · '+x.equipment+' · '+x.rest+' s Pause</small></div><div class="right"><b>'+x.sets+' × '+x.reps+'</b><small>ARBEITSSÄTZE</small><br><button class="btn ghost small" style="margin-top:5px" onclick="openExercise(\''+x.id+'\')">Details</button></div></div>').join("")}
 $("planTabs").addEventListener("click",e=>{let b=e.target.closest("[data-plan]");if(!b)return;planIndex=+b.dataset.plan;document.querySelectorAll("#planTabs .tab").forEach(x=>x.classList.toggle("active",x===b));renderPlan()});$("durationSelect").onchange=renderPlan;$("focusSelect").onchange=renderPlan;
 const IRON_MOTION={
- "cable-press":"bench_bb","cable-fly":"cable_fly","incline-fly":"cable_fly","chest-press":"bench_bb","incline-db":"incline_db",
+"cable-fly":"cable_fly","incline-fly":"cable_fly","chest-press":"bench_bb","incline-db":"incline_db",
  "lat-pulldown":"pulldown","neutral-pulldown":"pulldown","seated-row":"row_cable","onearm-row":"row_cable","straight-arm":"pullover","face-pull":"face_pull","chest-supported-row":"row_cable",
  "cable-lateral":"cable_lateral","shoulder-press":"ohp_db","reverse-fly":"rear_fly","front-raise":"front_raise",
  "cable-curl":"cable_curl","incline-curl":"curl_db","hammer-curl":"hammer_curl","rope-pushdown":"pushdown","overhead-tri":"oh_ext","dip-machine":"dips",
@@ -137,7 +137,7 @@ function animationSVG(x){
  const slug=IRON_MOTION[x.id];
  const safe=String(x.name||"Übung").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  const key="motion-"+Math.random().toString(36).slice(2,9);
- if(!slug)return '<div class="iron-motion-empty">Für diese Übung wird die passende 3D-Sequenz gerade vorbereitet.</div>';
+ if(!slug)return '<div class="iron-motion-empty"><strong>Passende 3D-Animation noch nicht verfügbar</strong><span>Wir zeigen bewusst keine falsche Übung. Die korrekte Bewegung für diese Übung wird separat erstellt.</span></div>';
  setTimeout(()=>initIronMotion(key,slug,safe),30);
  return '<div class="iron-motion-stage" id="'+key+'"><canvas aria-label="3D-Übungsanimation: '+safe+'"></canvas><div class="iron-motion-loading">3D-SEQUENZ WIRD GELADEN …</div><div class="iron-motion-caption">IRON MODE <span>· 3D MOTION</span></div></div>';
 }
