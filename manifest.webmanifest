@@ -1,13 +1,13 @@
 {
-  "name": "IRON MODE – Cable Focus Training",
+  "name": "IRON MODE — Personal Strength System",
   "short_name": "IRON MODE",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090d12",
-  "theme_color": "#090d12",
-  "description": "Dein persönlicher Trainingsplan mit Kabelturm-Fokus, Trainingshistorie und Offline-Funktion.",
+  "background_color": "#090c0e",
+  "theme_color": "#090c0e",
+  "description": "Dein persönliches Krafttraining mit Übungsbibliothek, animierten Bewegungs-Guides, Trainingsprotokoll und Fortschrittsanalyse.",
   "icons": [
     {
       "src": "./icon-192.svg",
