@@ -124,42 +124,52 @@ function planExercises(){let ids=[...plans[planIndex].ids],dur=+$("durationSelec
 function renderPlan(){let p=plans[planIndex],xs=planExercises();$("planTitle").textContent=p.name;$("planSub").textContent=p.sub;$("planCount").textContent=xs.length+" ÜBUNGEN";$("planExercises").innerHTML=xs.map((x,i)=>'<div class="exercise-row"><div class="ex-thumb">'+x.icon+'</div><div><strong>'+x.name+'</strong><small>'+x.muscle+' · '+x.equipment+' · '+x.rest+' s Pause</small></div><div class="right"><b>'+x.sets+' × '+x.reps+'</b><small>ARBEITSSÄTZE</small><br><button class="btn ghost small" style="margin-top:5px" onclick="openExercise(\''+x.id+'\')">Details</button></div></div>').join("")}
 $("planTabs").addEventListener("click",e=>{let b=e.target.closest("[data-plan]");if(!b)return;planIndex=+b.dataset.plan;document.querySelectorAll("#planTabs .tab").forEach(x=>x.classList.toggle("active",x===b));renderPlan()});$("durationSelect").onchange=renderPlan;$("focusSelect").onchange=renderPlan;
 function animationSVG(x){
- const id=x.id||"", cable=x.equipment==="Kabelturm";
- const type=/lat-pulldown|neutral-pulldown/.test(id)?"vertical-pull":
- /seated-row|onearm-row|chest-supported-row/.test(id)?"row":
- /cable-press|chest-press|shoulder-press|dip-machine/.test(id)?"press":
- /cable-fly|incline-fly|reverse-fly/.test(id)?"fly":
- /lateral|front-raise/.test(id)?"raise":
- /curl/.test(id)?"curl":
- /pushdown|overhead-tri/.test(id)?"triceps":
- /squat|leg-press/.test(id)?"squat":
- /rdl|back-extension/.test(id)?"hinge":
- /hip-thrust|kickback/.test(id)?"hip":
- /leg-extension|leg-curl|calf-raise/.test(id)?"leg":
- /crunch|pallof|plank/.test(id)?"core":"general";
- const seated=["vertical-pull","row"].includes(type);
- const base=seated?'<path d="M276 205h92l24 12v8H265z" class="machine"/><path d="M290 220v68m90-68v68" class="machine"/>':'<path d="M215 294h210" class="floor"/>';
- const tower=cable?'<g class="tower"><path d="M76 42v258M76 42h34M76 300h34M564 42v258M530 42h34M530 300h34" class="frame"/><circle cx="76" cy="82" r="11" class="pulley"/><circle cx="564" cy="82" r="11" class="pulley"/><path d="M76 82L'+(type==="vertical-pull"?"260 112":type==="row"?"255 208":"260 154")+'M564 82L'+(type==="fly"?"380 154":"380 208")+'" class="cableline"/><path d="M66 70h20m468 0h20" class="accentline"/></g>':'<g class="tower"><path d="M500 55v245m-18 0h36" class="frame"/><path d="M500 70l-90 110" class="cableline"/></g>';
- const head='<circle cx="320" cy="72" r="23" class="skin"/><path d="M300 68q5-27 30-20" class="hair"/>';
- const torso='<path d="M295 101Q320 91 345 101L358 177Q320 193 282 177Z" class="body"/><path d="M320 108v65" class="bodyline"/>';
- let legs='<path d="M293 177L278 245L254 292M347 177L362 245L386 292" class="limb"/><path d="M254 292h-22m154 0h22" class="limb"/>';
- if(seated) legs='<path d="M294 177L282 220L335 245L385 245" class="limb"/><path d="M346 177L359 220L405 245L430 245" class="limb"/><path d="M380 250h58m-53-5v12" class="limb"/>';
- if(type==="squat") legs='<g class="legsSquat"><path d="M294 177L280 220L250 250L252 292M346 177L360 220L390 250L388 292" class="limb"/><path d="M252 292h-22m158 0h22" class="limb"/></g>';
- if(type==="hinge") legs='<path d="M292 172L300 228L274 292M346 172L354 228L380 292" class="limb"/>';
- if(type==="hip") legs='<path d="M292 170L278 215L250 252L250 292M346 170L365 215L394 252L394 292" class="limb"/>';
- let arms='';
- if(type==="vertical-pull") arms='<g class="armsPull"><path d="M294 112L258 130L235 105" class="limb"/><path d="M346 112L382 130L405 105" class="limb"/><path d="M235 105L235 88M405 105L405 88" class="limb"/></g><path d="M220 88h200" class="bar"/>';
- else if(type==="row") arms='<g class="armsRow"><path d="M294 112L265 155L278 208" class="limb"/><path d="M346 112L375 155L362 208" class="limb"/></g><path d="M260 208h120" class="bar"/>';
- else if(type==="press") arms='<g class="armsPress"><path d="M294 112L260 150L250 184" class="limb"/><path d="M346 112L380 150L390 184" class="limb"/></g><path d="M242 184h156" class="bar"/>';
- else if(type==="fly") arms='<g class="armsFly"><path d="M294 112L250 140L225 170" class="limb"/><path d="M346 112L390 140L415 170" class="limb"/></g>';
- else if(type==="raise") arms='<g class="armsRaise"><path d="M294 112L265 145L230 145" class="limb"/><path d="M346 112L375 145L410 145" class="limb"/></g>';
- else if(type==="curl") arms='<g class="armsCurl"><path d="M294 112L270 155L270 195" class="limb"/><path d="M346 112L370 155L370 195" class="limb"/></g>';
- else if(type==="triceps") arms='<g class="armsTri"><path d="M294 112L270 150L280 195" class="limb"/><path d="M346 112L370 150L360 195" class="limb"/></g>';
- else arms='<path d="M294 112L265 155L260 190M346 112L375 155L380 190" class="limb"/>';
- const animationClass="move-"+type;
- return '<svg class="iron-motion '+animationClass+'" viewBox="0 0 640 340" role="img" aria-label="'+x.name+' – animierte Bewegung"><defs><linearGradient id="imGlow" x2="0" y2="1"><stop stop-color="#b7ff35" stop-opacity=".22"/><stop offset="1" stop-color="#b7ff35" stop-opacity="0"/></linearGradient><filter id="imShadow"><feGaussianBlur stdDeviation="9"/></filter></defs><style>'+
- '.iron-motion{width:100%;height:auto;max-height:none;display:block}.iron-motion .frame{stroke:#65756d;stroke-width:13;fill:none;stroke-linecap:round;stroke-linejoin:round}.iron-motion .machine{fill:#263337;stroke:#718078;stroke-width:5}.iron-motion .floor{stroke:#3a4b3d;stroke-width:8;stroke-linecap:round}.iron-motion .pulley{fill:#b7ff35;stroke:#d7ff8b;stroke-width:3}.iron-motion .cableline{stroke:#b7ff35;stroke-width:3;stroke-dasharray:8 7;fill:none}.iron-motion .accentline,.iron-motion .bar{stroke:#b7ff35;stroke-width:10;stroke-linecap:round}.iron-motion .skin{fill:#e3eadf;stroke:#aab9aa;stroke-width:2}.iron-motion .hair{fill:none;stroke:#829188;stroke-width:6;stroke-linecap:round}.iron-motion .body{fill:#dce7dc;stroke:#aebcaf;stroke-width:3}.iron-motion .bodyline{stroke:#a7b9a8;stroke-width:3}.iron-motion .limb{fill:none;stroke:#dce7dc;stroke-width:17;stroke-linecap:round;stroke-linejoin:round}.iron-motion .tower{opacity:.95}.iron-motion .armsPull,.iron-motion .armsRow,.iron-motion .armsPress,.iron-motion .armsFly,.iron-motion .armsRaise,.iron-motion .armsCurl,.iron-motion .armsTri,.iron-motion .legsSquat{transform-box:view-box;transform-origin:320px 112px;animation:ironCycle 2.8s cubic-bezier(.45,0,.25,1) infinite alternate}.iron-motion .armsPull{animation-name:ironPull}.iron-motion .armsRow{animation-name:ironRow}.iron-motion .armsPress{animation-name:ironPress}.iron-motion .armsFly{animation-name:ironFly}.iron-motion .armsRaise{animation-name:ironRaise}.iron-motion .armsCurl{animation-name:ironCurl}.iron-motion .armsTri{animation-name:ironTri}.iron-motion .legsSquat{transform-origin:320px 180px;animation-name:ironSquat}.iron-motion .glow{fill:url(#imGlow)}@keyframes ironCycle{from{transform:translateY(0)}to{transform:translateY(-8px)}}@keyframes ironPull{from{transform:translateY(-28px)}to{transform:translateY(28px)}}@keyframes ironRow{from{transform:translateX(-22px)}to{transform:translateX(20px)}}@keyframes ironPress{from{transform:translateY(22px)}to{transform:translateY(-22px)}}@keyframes ironFly{from{transform:scaleX(.82)}to{transform:scaleX(1.12)}}@keyframes ironRaise{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}@keyframes ironCurl{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}@keyframes ironTri{from{transform:translateY(-18px)}to{transform:translateY(18px)}}@keyframes ironSquat{from{transform:translateY(-2px) scaleY(1)}to{transform:translateY(8px) scaleY(.88)}}'+
- '</style><ellipse cx="320" cy="304" rx="150" ry="17" class="glow" filter="url(#imShadow)"/>'+base+tower+head+torso+legs+arms+'<text x="320" y="330" fill="#81918a" font-size="12" text-anchor="middle" letter-spacing="3">IRON MODE · TECHNIKDEMO</text></svg>';
+ const id=x.id||"";
+ let kind="arms";
+ if(/pulldown|straight-arm|pullover/.test(id))kind="vertical";
+ else if(/row|face-pull/.test(id))kind="row";
+ else if(/press|dip|pushdown|overhead-tri/.test(id))kind="press";
+ else if(/fly|pec-deck/.test(id))kind="fly";
+ else if(/lateral|front-raise|shrug/.test(id))kind="raise";
+ else if(/curl/.test(id))kind="curl";
+ else if(/squat|leg-press|lunge/.test(id))kind="squat";
+ else if(/rdl|back-extension/.test(id))kind="hinge";
+ else if(/hip-thrust|kickback|glute-abduction/.test(id))kind="hip";
+ else if(/leg-extension|leg-curl|calf/.test(id))kind="leg";
+ else if(/crunch|pallof|plank/.test(id))kind="core";
+ const isCable=x.equipment==="Kabelturm", isMachine=x.equipment==="Maschine";
+ const startArms={
+ vertical:'<path d="M142 91L119 105L105 78M178 91L201 105L215 78"/>',
+ row:'<path d="M142 91L120 112L112 145M178 91L200 112L208 145"/>',
+ press:'<path d="M142 91L120 111L105 125M178 91L200 111L215 125"/>',
+ fly:'<path d="M142 91L112 112L92 128M178 91L208 112L228 128"/>',
+ raise:'<path d="M142 91L119 110L103 122M178 91L201 110L217 122"/>',
+ curl:'<path d="M142 91L119 116L117 143M178 91L201 116L203 143"/>',
+ squat:'<path d="M142 91L120 108L113 125M178 91L200 108L207 125"/>',
+ hinge:'<path d="M142 91L121 110L111 132M178 91L199 110L209 132"/>',
+ hip:'<path d="M142 91L121 110L111 132M178 91L199 110L209 132"/>',
+ leg:'<path d="M142 91L121 110L111 132M178 91L199 110L209 132"/>',
+ core:'<path d="M142 91L122 109L111 130M178 91L198 109L209 130"/>'
+ };
+ const endArms={
+ vertical:'<path d="M142 91L125 65L125 43M178 91L195 65L195 43"/>',
+ row:'<path d="M142 91L128 105L145 125M178 91L192 105L175 125"/>',
+ press:'<path d="M142 91L128 72L130 47M178 91L192 72L190 47"/>',
+ fly:'<path d="M142 91L124 103L150 113M178 91L196 103L170 113"/>',
+ raise:'<path d="M142 91L125 73L116 48M178 91L195 73L204 48"/>',
+ curl:'<path d="M142 91L119 113L137 92M178 91L201 113L183 92"/>',
+ squat:'<path d="M142 91L132 121L125 151M178 91L188 121L195 151"/>',
+ hinge:'<path d="M142 91L119 115L108 137M178 91L201 115L212 137"/>',
+ hip:'<path d="M142 91L124 112L125 142M178 91L196 112L195 142"/>',
+ leg:'<path d="M142 91L130 119L126 145M178 91L190 119L194 145"/>',
+ core:'<path d="M142 91L125 111L116 133M178 91L195 111L204 133"/>'
+ };
+ const pose=(xpos,active)=>'<g transform="translate('+xpos+' 0)" class="pose '+(active?'pose-active':'pose-start')+'"><circle cx="160" cy="38" r="13" class="head"/><path d="M149 56Q160 51 171 56L177 96Q160 104 143 96Z" class="torso"/><path d="M160 59v35" class="spine"/><path d="'+(kind==="squat"?'M146 96L133 119L128 151M174 96L187 119L192 151':kind==="hinge"?'M146 96L151 123L140 151M174 96L169 123L180 151':kind==="hip"?'M146 96L140 119L140 151M174 96L180 119L180 151':kind==="leg"?'M146 96L151 120L150 151M174 96L169 120L170 151':'M146 96L139 123L132 151M174 96L181 123L188 151')+'" class="limbs"/><path d="'+(active?endArms[kind]:startArms[kind]).replace(/M/g,"M")+'" class="limbs arms"/><path d="M132 151h-10m66 0h10" class="limbs"/></g>';
+ const equip=isCable?'<path d="M24 28v138M24 28h19M24 166h19" class="machine"/><circle cx="24" cy="49" r="5" class="pulley"/><path d="M24 49L'+(kind==="vertical"?"125 43":kind==="row"?"112 145":kind==="press"?"130 47":"105 78")+'" class="cable"/>':isMachine?'<path d="M28 34v132m0-132h28M28 166h28M292 34v132m-28 0h28" class="machine"/><path d="M45 150h220v8H45z" class="seat"/>':'<path d="M35 164h250" class="floor"/>';
+ const name=x.name.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ return '<svg class="iron-motion" viewBox="0 0 320 205" role="img" aria-label="'+name+' – Bewegungsablauf"><defs><linearGradient id="ironPanel" x2="0" y2="1"><stop stop-color="#172321"/><stop offset="1" stop-color="#101718"/></linearGradient></defs><style>'+
+ '.iron-motion{display:block;width:100%;height:auto;max-height:250px;border-radius:14px;background:#101718}.iron-motion .machine{stroke:#63746c;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.iron-motion .seat{fill:#283536}.iron-motion .pulley{fill:#b7ff35}.iron-motion .cable{stroke:#b7ff35;stroke-width:2;stroke-dasharray:4 4;fill:none}.iron-motion .floor{stroke:#34423e;stroke-width:4;stroke-linecap:round}.iron-motion .head{fill:#cbd8ce}.iron-motion .torso{fill:#b7ff35;fill-opacity:.86;stroke:#d9f6b1;stroke-width:1}.iron-motion .spine{stroke:#71867a;stroke-width:2}.iron-motion .limbs{fill:none;stroke:#cbd8ce;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.iron-motion .arms{stroke:#dce7dc;stroke-width:7}.iron-motion .pose-start{opacity:.35}.iron-motion .pose-active{opacity:1}.iron-motion .pose-active .arms{stroke:#b7ff35}.iron-motion .phase-arrow{stroke:#b7ff35;stroke-width:2;stroke-linecap:round;fill:none;stroke-dasharray:3 5;animation:arrowFlow 1.8s linear infinite}.iron-motion .motion-dot{fill:#b7ff35;animation:dotMove 2.8s ease-in-out infinite alternate}.iron-motion .caption{fill:#8c9c95;font:600 9px system-ui;letter-spacing:1.6px}.iron-motion .divider{stroke:#2c3b38;stroke-width:1}.iron-motion .step{fill:#b7ff35;font:700 8px system-ui;letter-spacing:1px}@keyframes arrowFlow{to{stroke-dashoffset:-16}}@keyframes dotMove{from{transform:translateX(0)}to{transform:translateX(8px)}}'+
+ '</style><rect x="1" y="1" width="318" height="203" rx="14" fill="url(#ironPanel)" stroke="#2b3d37"/>'+equip+pose(0,false)+pose(0,true)+'<path d="M238 93h30m-7-6 7 6-7 6" class="phase-arrow"/><circle cx="252" cy="93" r="3" class="motion-dot"/><path d="M16 178h288" class="divider"/><text x="74" y="192" text-anchor="middle" class="caption">START</text><text x="252" y="192" text-anchor="middle" class="caption">BEWEGUNG</text></svg>';
 }
 function openExercise(id){let x=byId(id);let phases=Array.isArray(x.steps)?x.steps:String(x.steps||"").split("|");$("detailName").textContent=x.name;$("exerciseDetail").innerHTML='<div class="anim-wrap"><div class="anim-label">ANIMIERTE BEWEGUNG</div>'+animationSVG(x)+'<div class="anim-note">Schematische Bewegungsanimation · kontrolliertes Tempo</div></div><div class="detail-top"><div><h3>'+x.name+'</h3><p>'+x.muscle+' · '+x.equipment+'</p></div><span class="badge">'+x.sets+' × '+x.reps+'</span></div><p class="smalltext">'+x.desc+'</p><div class="cue"><div><b>START</b>'+(phases[0]||"Ausgangsposition einnehmen")+'</div><div><b>BEWEGUNG</b>'+(phases[2]||phases[1]||"Kontrolliert bewegen")+'</div><div><b>RÜCKWEG</b>'+(phases[3]||phases[1]||"Langsam zurückführen")+'</div></div><div class="panel" style="padding:12px;margin-top:9px"><b class="green" style="font-size:11px">COACHING CUE</b><p class="smalltext" style="margin-bottom:0">'+x.tip+'</p></div><div class="formrow" style="margin-top:12px"><div><span class="field-label">PAUSENEMPFEHLUNG</span><b>'+x.rest+' Sekunden</b></div><button class="btn" onclick="closeExercise();showView(\'train\')">Zum Trainingsplan</button></div>';$("exerciseModal").classList.add("open")}
 function closeExercise(){$("exerciseModal").classList.remove("open")}
