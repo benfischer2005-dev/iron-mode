@@ -149,7 +149,7 @@ function initIron3D(id,x){
  const head=sphere(.17,skin);head.position.set(0,2.08,0);scene.add(head);
  const hip=sphere(.25,shorts);hip.position.set(0,1.08,0);scene.add(hip);
  const parts={};["uaL","laL","uaR","laR","thL","shL","thR","shR"].forEach(k=>{parts[k]=cyl(k.startsWith("u")?.075:k.startsWith("l")?.06:.095,k.startsWith("t")?shorts:skin);scene.add(parts[k])});
- const joints={};["elL","elR","wrL","wrR","knL","knR","ankL","ankR","shL","shR"].forEach(k=>{joints[k]=sphere(.075,skin);scene.add(joints[k])});
+ const joints={};["elL","elR","wrL","wrR","knL","knR","ankL","ankR","shoulderL","shoulderR"].forEach(k=>{joints[k]=sphere(.075,skin);scene.add(joints[k])});
  const footL=new T.Mesh(new T.BoxGeometry(.17,.09,.32),dark),footR=footL.clone();scene.add(footL,footR);
  const cable=x.equipment==="Kabelturm";
  if(cable||x.equipment==="Maschine"){
@@ -179,7 +179,7 @@ function initIron3D(id,x){
   else if(raise){armL=[[-.31,shoulderY,0],[-.5,1.45+.35*p,0],[-.75,1.4+.55*p,0]];armR=[[.31,shoulderY,0],[.5,1.45+.35*p,0],[.75,1.4+.55*p,0]]}
   else if(curl){armL=[[-.31,shoulderY,0],[-.46,1.28,0],[-.36,1.0+.42*p,0]];armR=[[.31,shoulderY,0],[.46,1.28,0],[.36,1.0+.42*p,0]]}
   else {armL=[[-.31,shoulderY,0],[-.48,1.35,0],[-.5,1.12+.18*p,0]];armR=[[.31,shoulderY,0],[.48,1.35,0],[.5,1.12+.18*p,0]]}
-  [armL,armR].forEach((a,i)=>{let side=i?"R":"L";seg(parts["ua"+side],a[0],a[1]);seg(parts["la"+side],a[1],a[2]);joints["sh"+side].position.set(...a[0]);joints["el"+side].position.set(...a[1]);joints["wr"+side].position.set(...a[2])});
+  [armL,armR].forEach((a,i)=>{let side=i?"R":"L";seg(parts["ua"+side],a[0],a[1]);seg(parts["la"+side],a[1],a[2]);joints["shoulder"+side].position.set(...a[0]);joints["el"+side].position.set(...a[1]);joints["wr"+side].position.set(...a[2])});
   const squatAmt=squat?.28*p:hinge?.12*p:0;
   const legs=[[-.14,torsoY-.42,0], [.14,torsoY-.42,0]];
   legs.forEach((a,i)=>{let side=i?"R":"L",knee=[a[0]+(i?.04:-.04),.58-squatAmt,0],ankle=[a[0]+(i?.08:-.08),.12,0];seg(parts["th"+side],a,knee);seg(parts["sh"+side],knee,ankle);joints["kn"+side].position.set(...knee);joints["ank"+side].position.set(...ankle);let f=i?footR:footL;f.position.set(ankle[0],.07,.08)});
