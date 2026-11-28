@@ -1,20 +1,22 @@
 {
-  "name": "IRON MODE",
+  "name": "IRON MODE – Cable Focus Training",
   "short_name": "IRON MODE",
+  "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090b0d",
-  "theme_color": "#090b0d",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "description": "Dein persönlicher Trainingsplan mit Kabelturm-Fokus, Trainingshistorie und Offline-Funktion.",
   "icons": [
     {
-      "src": "icon-192.svg",
+      "src": "./icon-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-512.svg",
+      "src": "./icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
